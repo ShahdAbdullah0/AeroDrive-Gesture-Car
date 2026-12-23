@@ -1,0 +1,195 @@
+#VRML_SIM R2025a utf8
+
+IMPORTABLE EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/vehicles/protos/abstract/CarSteeringWheel.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation 0.42009333072465344 -0.31266603712661173 -0.8519163942008671 4.271771583386527
+  position 0.38039558551171915 -0.5585474483457621 1.9767548127579775
+}
+DirectionalLight {
+  direction 1 1 -1
+  intensity 3
+}
+RectangleArena {
+  floorSize 4 4
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+}
+Robot {
+  translation -0.053224036033602734 1.0979583542927014 0.039451100081401916
+  rotation -2.4349409373399873e-08 -1.5565522067951463e-09 0.9999999999999998 -3.0721263828930847
+  children [
+    Receiver {
+      channel 1
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -2.7577529452131837
+        anchor 0.0875 0.08 0
+      }
+      device [
+        RotationalMotor {
+          name "rear_left_wheel"
+        }
+      ]
+      endPoint Solid {
+        translation 0.0875 0.08 0
+        rotation -0.7005239658185436 0.13612031987357262 -0.7005265389914762 2.871015972188453
+        children [
+          Shape {
+            appearance Appearance {
+              material Material {
+                diffuseColor 0.8 0.01 0.01
+              }
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.04
+            }
+          }
+        ]
+        name "solid(3)"
+        boundingObject Cylinder {
+          height 0.025
+          radius 0.04
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -21.93612704852904
+        anchor -0.0857 0.08 0
+      }
+      device [
+        RotationalMotor {
+          name "rear_right_wheel"
+        }
+      ]
+      endPoint Solid {
+        translation -0.0875 0.08 0
+        rotation 0.7069716606841581 -0.019454309652720277 0.7069742575408383 3.1804962225607336
+        children [
+          Shape {
+            appearance Appearance {
+              material Material {
+                diffuseColor 0.8 0.01 0.01
+              }
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.04
+            }
+          }
+        ]
+        name "solid(2)"
+        boundingObject Cylinder {
+          height 0.025
+          radius 0.04
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -21.936210479181607
+        anchor -0.0875 -0.08 0
+      }
+      device [
+        RotationalMotor {
+          name "front_right_wheel"
+        }
+      ]
+      endPoint Solid {
+        translation -0.0875 -0.08 0
+        rotation 0.7069720663011374 -0.019424806837713943 0.7069746631593086 3.180437239436813
+        children [
+          Shape {
+            appearance Appearance {
+              material Material {
+                diffuseColor 0.8 0.01 0.01
+              }
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.04
+            }
+          }
+        ]
+        name "solid(1)"
+        boundingObject Cylinder {
+          height 0.025
+          radius 0.04
+        }
+        physics Physics {
+        }
+      }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        position -2.757836261016028
+        anchor 0.0875 -0.08 0
+      }
+      device [
+        RotationalMotor {
+          name "front_left_wheel"
+        }
+      ]
+      endPoint Solid {
+        translation 0.0875 -0.08 0
+        rotation -0.7005268532683284 0.13609059675448204 -0.7005294264518678 2.8710743370253677
+        children [
+          Shape {
+            appearance Appearance {
+              material Material {
+                diffuseColor 0.8 0.01 0.01
+              }
+            }
+            geometry Cylinder {
+              height 0.025
+              radius 0.04
+            }
+          }
+        ]
+        boundingObject Cylinder {
+          height 0.025
+          radius 0.04
+        }
+        physics Physics {
+        }
+      }
+    }
+    Shape {
+      appearance Appearance {
+        material Material {
+          diffuseColor 0.08 0.08 0.08
+        }
+      }
+      geometry Box {
+        size 0.15 0.25 0.06
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.25 0.15 0.06
+  }
+  physics Physics {
+  }
+  controller "four_wheel_controller"
+}
+Robot {
+  children [
+    Emitter {
+      channel 1
+    }
+  ]
+  name "robot(1)"
+  controller "virtual_transmitter"
+}

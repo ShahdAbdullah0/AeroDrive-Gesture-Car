@@ -138,6 +138,4 @@ The car firmware has no signal timeout: if the radio link is lost, the car keeps
 - Abdulrahman Ahmed
 - Hamdy Nasser
 
-## بالعربي
-
-عربية بأربع عجلات بتتحكم فيها بحركة إيدك: الجوانتي فيه حساس MPU6050 بيقيس الميل، والـ Arduino Nano بيبعت الأمر بالراديو، والـ Arduino UNO على العربية بيحرك المواتير.
+##
